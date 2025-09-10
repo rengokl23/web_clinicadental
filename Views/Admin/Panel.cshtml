@@ -1,0 +1,123 @@
+@{
+    Layout = "_LayoutPanel";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Panel de Administración</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+<div class="container-fluid mt-4">
+    <div class="row">
+        <!-- Menú lateral -->
+        <div class="col-md-3">
+            <div class="bg-white p-3 rounded shadow-sm">
+                <a asp-controller="Doctores" asp-action="Index" class="btn btn-primary w-100 mb-2">Gestionar Doctores</a>
+                <a asp-controller="Pacientes" asp-action="Index" class="btn btn-primary w-100 mb-2">Gestionar Pacientes</a>
+                <a asp-controller="Cubiculos" asp-action="Index" class="btn btn-primary w-100 mb-2">Gestionar Cubículos</a>
+                <a asp-controller="Consultas" asp-action="Index" class="btn btn-success w-100">Agregar Citas</a>
+            </div>
+        </div>
+
+        <!-- Resultados del filtro (centro) -->
+        <div class="col-md-6">
+            <div class="bg-white p-3 rounded shadow-sm" id="resultados">
+                <h4>Bienvenido al Panel</h4>
+                <p>Seleccione un filtro a la derecha y presione Buscar.</p>
+            </div>
+        </div>
+
+        <!-- Filtros API (derecha) -->
+        <div class="col-md-3">
+            <div class="bg-white p-3 rounded shadow-sm">
+                <h5>Filtrar Consultas</h5>
+                <form id="filterForm">
+                    <div class="mb-3">
+                        <label>Consultorio</label>
+                        <select class="form-control" id="cubiculoSelect">
+                            <option value="">-- Seleccione --</option>
+                            @foreach (var c in ViewBag.Cubiculos)
+                            {
+                                <option value="@c.Codigo">@c.Nombre (@c.Codigo)</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label>Doctor</label>
+                        <select class="form-control" id="doctorSelect">
+                            <option value="">-- Seleccione --</option>
+                            @foreach (var d in ViewBag.Doctores)
+                            {
+                                <option value="@d.Codigo">@d.Nombre (@d.Codigo)</option>
+                            }
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Buscar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById("filterForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const cubiculo = document.getElementById("cubiculoSelect").value;
+    const doctor = document.getElementById("doctorSelect").value;
+
+    let url = "/api/api/agenda";
+    if (cubiculo) {
+        url += `?cubiculoCodigo=${cubiculo}`;
+    } else if (doctor) {
+        url += `?doctorCodigo=${doctor}`;
+    } else {
+        document.getElementById("resultados").innerHTML = "<p>Seleccione un filtro.</p>";
+        return;
+    }
+
+    fetch(url)
+        .then(res => res.json())
+        .then(data => {
+            if (!data.length) {
+                document.getElementById("resultados").innerHTML = "<p>No hay resultados para este filtro.</p>";
+                return;
+            }
+
+            let html = "<table class='table table-bordered'><thead><tr>";
+            if (cubiculo) {
+                html += "<th>Fecha</th><th>Hora</th><th>Motivo</th><th>Doctor</th><th>Paciente</th>";
+            } else {
+                html += "<th>Fecha</th><th>Hora</th><th>Motivo</th><th>Consultorio</th><th>Paciente</th>";
+            }
+            html += "</tr></thead><tbody>";
+
+            data.forEach(c => {
+                html += "<tr>";
+                html += `<td>${c.fecha}</td>`;
+                html += `<td>${c.hora}</td>`;
+                html += `<td>${c.motivo}</td>`;
+                if (cubiculo) {
+                    html += `<td>${c.doctorNombre}</td>`;
+                } else {
+                    html += `<td>${c.cubiculoNombre}</td>`;
+                }
+                html += `<td>${c.pacienteNombre}</td>`;
+                html += "</tr>";
+            });
+
+            html += "</tbody></table>";
+            document.getElementById("resultados").innerHTML = html;
+        });
+});
+</script>
+</body>
+</html>

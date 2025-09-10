@@ -1,0 +1,40 @@
+@{
+    Layout = null;
+}
+@model IEnumerable<ClinicaDental.Models.Consulta>
+
+@{
+    ViewData["Title"] = "Historial de Consultas";
+    var nombre = Context.Session.GetString("PacienteNombre");
+}
+
+<h2>Historial de Consultas de @nombre</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No tienes consultas registradas.</div>
+}
+else
+{
+    <table class="table table-bordered mt-3">
+        <thead>
+            <tr>
+                <th>Fecha y Hora</th>
+                <th>Motivo</th>
+                <th>Doctor</th>
+                <th>Cubículo</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var consulta in Model)
+            {
+                <tr>
+                    <td>@consulta.FechaHora.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>@consulta.Motivo</td>
+                    <td>@consulta.Doctor.Nombre</td>
+                    <td>@consulta.Cubiculo.Nombre</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

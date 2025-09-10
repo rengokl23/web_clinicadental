@@ -1,0 +1,71 @@
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Doctores</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <style>
+        body {
+            background-color: #f4f6f8;
+            padding: 40px;
+        }
+        .panel {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .panel h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+        .table thead {
+            background-color: #343a40;
+            color: white;
+        }
+        .btn-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="panel">
+        <h2>Lista de Doctores</h2>
+
+        <table class="table table-bordered table-hover">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Código</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var doctor in Model)
+            {
+                <tr>
+                    <td>@doctor.Nombre</td>
+                    <td>@doctor.Codigo</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@doctor.Id" class="btn btn-warning btn-sm">Editar</a>
+                        <a asp-action="Delete" asp-route-id="@doctor.Id" class="btn btn-danger btn-sm">Eliminar</a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+
+        <div class="btn-group">
+            <a asp-controller="Admin" asp-action="Panel" class="btn btn-secondary">Regresar</a>
+            <a asp-action="Create" class="btn btn-success">Agregar Doctor</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - Panel</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <style>
+        .top-bar {
+            background-color: #343a40;
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+        .top-bar .btn {
+            margin-left: 10px;
+        }
+        body {
+            background-color: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+    <!-- Barra superior -->
+    <div class="top-bar">
+        <!-- Botón que ahora lleva al login de paciente -->
+        <a asp-controller="PacienteLogin" asp-action="Index" class="btn btn-info btn-sm">Consultar Consultas</a>
+
+        <!-- Botón de cerrar sesión -->
+        <a asp-controller="Login" asp-action="Logout" class="btn btn-danger btn-sm">Cerrar Sesión</a>
+    </div>
+
+    <!-- Contenido dinámico -->
+    <div class="container-fluid mt-3">
+        @RenderBody()
+    </div>
+</body>
+</html>

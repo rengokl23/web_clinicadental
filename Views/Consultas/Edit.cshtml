@@ -1,0 +1,54 @@
+@model ClinicaDental.Models.Consulta
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Editar Consulta</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <style>
+        body { background-color: #f4f6f8; padding: 40px; }
+        .panel { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        h2 { text-align: center; margin-bottom: 30px; font-weight: 600; }
+        .btn-group { display: flex; justify-content: space-between; margin-top: 30px; }
+    </style>
+</head>
+<body>
+    <div class="panel">
+        <h2>Editar Consulta</h2>
+        <form asp-action="Edit" method="post">
+            <input type="hidden" asp-for="Id" />
+            <div class="mb-3">
+                <label>Paciente</label>
+                <input asp-for="PacienteCodigo" class="form-control" required />
+            </div>
+            <div class="mb-3">
+                <label>Doctor</label>
+                <input asp-for="DoctorCodigo" class="form-control" required />
+            </div>
+            <div class="mb-3">
+                <label>Cubículo</label>
+                <input asp-for="CubiculoCodigo" class="form-control" required />
+            </div>
+            <div class="mb-3">
+                <label>Fecha</label>
+                <input asp-for="Fecha" type="date" class="form-control" required />
+            </div>
+            <div class="mb-3">
+                <label>Hora</label>
+                <input asp-for="Hora" type="time" class="form-control" required />
+            </div>
+            <div class="mb-3">
+                <label>Motivo</label>
+                <input asp-for="Motivo" class="form-control" required />
+            </div>
+            <div class="btn-group">
+                <a asp-action="Index" class="btn btn-secondary">Regresar</a>
+                <button type="submit" class="btn btn-success">Guardar</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
